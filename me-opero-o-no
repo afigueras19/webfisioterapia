@@ -40,10 +40,9 @@
     <!-- Cabecera mínima con el logo Artrosis Vital redondeado -->
     <header class="w-full pt-6 pb-2 px-4 sm:px-6 flex justify-center">
         <a href="index.html" class="inline-flex items-center justify-center transition-transform hover:scale-[1.03]">
-            <img src="artrosis-vital-logo.png" 
+            <img src="logo-artrosis-vital-nuevo.jpg" 
                  alt="Artrosis Vital" 
-                 class="h-16 sm:h-20 w-auto object-contain rounded-2xl shadow-md"
-                 onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='true';this.src='artrosis-vital-logo.jpg';}else if(!this.dataset.triedImg){this.dataset.triedImg='true';this.src='image_09a52f.png';}">
+                 class="h-16 sm:h-20 w-auto object-contain rounded-2xl shadow-md">
         </a>
     </header>
 
