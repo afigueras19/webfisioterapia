@@ -1,0 +1,15 @@
+{
+  "name": "webfisioterapia",
+  "version": "1.0.0",
+  "description": "Alex Figueras Ruiz - Fisioterapia Especializada en Artrosis de Cadera",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["fisioterapia", "artrosis", "cadera"],
+  "author": "Alex Figueras Ruiz",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
