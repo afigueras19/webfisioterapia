@@ -12,7 +12,18 @@
 <link rel="preconnect" href="https://www.loom.com">
  
 <!-- Vercel Web Analytics -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// Añade el origen del enlace (utm_medium) al nombre de la página en Vercel, p. ej. /me-opero-o-no-anuncio
+window.origen = (function () {
+  var m = (new URLSearchParams(location.search).get('utm_medium') || '').toLowerCase();
+  return ['anuncio', 'bio', 'dm'].indexOf(m) > -1 ? '-' + m : '';
+})();
+window.va('beforeSend', function (e) {
+  if (!window.origen) return e;
+  return Object.assign({}, e, { url: e.url.replace(/\/me-opero-o-no(\.html)?(?=[?#]|$)/, '/me-opero-o-no' + window.origen) });
+});
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
  
 <style>
@@ -146,10 +157,10 @@ footer p+p{margin-top:10px}
 <div class="fija"><a class="btn res" data-clic="reservar" href="https://calendar.app.google/GQRpC7uvYm3o7Xzf6" target="_blank" rel="noopener">Reservar mi valoración gratuita</a></div>
  
 <script>
-// Cuenta los clics: en Vercel > Analytics > Pages aparecen como /clic-reservar y /clic-whatsapp
+// Cuenta los clics: en Vercel > Analytics > Pages aparecen como /clic-reservar-anuncio, /clic-whatsapp-bio... (sin origen: /clic-reservar)
 document.querySelectorAll('[data-clic]').forEach(function (a) {
   a.addEventListener('click', function () {
-    window.va('pageview', { path: '/clic-' + a.dataset.clic });
+    window.va('pageview', { path: '/clic-' + a.dataset.clic + window.origen });
   });
 });
 // Botón fijo en móvil: solo se ve cuando no hay otro botón de reserva en pantalla
